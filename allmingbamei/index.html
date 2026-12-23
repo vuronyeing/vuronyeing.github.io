@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>all鸣_鸣人同人合集_木叶CP文化站</title>
+<meta name="description" content="all鸣是专注鸣人同人创作的品牌站点，汇集同人合集、角色解析、主题活动与创作者社区，提供木叶CP文化的一站式内容体验。">
+<meta name="keywords" content="all鸣,鸣人同人,木叶CP,同人合集,角色解析">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --main:#ff6b3d;
+  --main-dark:#d9481c;
+  --accent:#3a4db0;
+  --accent-soft:#eef0fb;
+  --ink:#1d2433;
+  --ink-2:#4a5468;
+  --line:#e3e7f0;
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(29,36,51,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--main);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{font-size:1.4rem;font-weight:800;letter-spacing:.04em;color:var(--main-dark);display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--main);display:inline-block}
+.nav-toggle{display:none;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-size:.95rem;color:var(--accent);cursor:pointer}
+.nav{display:flex;gap:.25rem;align-items:center}
+.nav a{padding:.45rem .8rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);transition:.2s}
+.nav a:hover,.nav a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+.nav a.active{background:var(--main);color:#fff}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff4ef 0%,#f2f4ff 100%);padding:4rem 0 3.5rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.hero-tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--main-dark);font-size:.8rem;padding:.25rem .8rem;border-radius:999px;margin-bottom:1rem;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--main)}
+.hero p{color:var(--ink-2);font-size:1.05rem;max-width:36em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:.2s}
+.btn-primary{background:var(--main);color:#fff;box-shadow:0 8px 20px rgba(255,107,61,.32)}
+.btn-primary:hover{background:var(--main-dark);transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--accent)}
+.btn-ghost:hover{border-color:var(--accent);background:var(--accent-soft)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:22px;box-shadow:0 24px 50px rgba(58,77,176,.18);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{position:absolute;left:-1rem;bottom:-1rem;background:#fff;border-radius:16px;padding:.9rem 1.2rem;box-shadow:var(--shadow);font-size:.85rem;color:var(--ink-2);border-left:4px solid var(--main)}
+.hero-badge strong{display:block;font-size:1.35rem;color:var(--ink)}
+/* stats */
+.stats{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.8rem 0}
+.stat{text-align:center;padding:.4rem}
+.stat b{display:block;font-size:1.7rem;color:var(--main-dark)}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+/* sections */
+section{padding:3.5rem 0}
+.section-head{max-width:44em;margin-bottom:2rem}
+.section-head .eyebrow{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin-top:.35rem}
+.section-head p{color:var(--ink-2);margin:.4rem 0 0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+.card-body .tag{color:var(--main-dark);font-size:.78rem;font-weight:700;letter-spacing:.06em}
+.card-body h3{font-size:1.08rem;margin:.35rem 0 .5rem}
+.card-body p{color:var(--ink-2);font-size:.9rem;margin:0 0 1rem;flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.7rem}
+.like-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:.2s;display:inline-flex;gap:.3rem;align-items:center}
+.like-btn:hover{border-color:var(--main);color:var(--main-dark)}
+.like-btn.liked{background:var(--main);border-color:var(--main);color:#fff}
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem;align-items:center}
+.filter-bar .search{flex:1 1 220px;display:flex;gap:.5rem}
+.filter-bar input[type=search]{flex:1;padding:.6rem .9rem;border-radius:999px;border:1px solid var(--line);font-size:.9rem;background:#fff;color:var(--ink)}
+.filter-bar input[type=search]:focus{outline:2px solid var(--main);border-color:transparent}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.85rem;color:var(--ink-2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.filter-msg{font-size:.85rem;color:var(--ink-2);margin:.2rem 0 1rem}
+.empty{grid-column:1/-1;text-align:center;padding:2.5rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);background:#fff}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.split h3{font-size:1.35rem}
+.split p{color:var(--ink-2)}
+.tick{display:grid;gap:.6rem;margin:1rem 0 1.4rem}
+.tick li{display:flex;gap:.6rem;font-size:.92rem;color:var(--ink-2)}
+.tick li::before{content:"◆";color:var(--main);font-size:.75rem;line-height:1.9}
+/* quote */
+.quote{background:linear-gradient(135deg,#3a4db0,#5a63c8);color:#fff;padding:3.5rem 0}
+.quote .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.quote blockquote{margin:0;font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:600;line-height:1.5}
+.quote cite{display:block;margin-top:1rem;font-style:normal;font-size:.9rem;opacity:.85}
+.quote-figure img{border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:52em}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.2rem;transition:.2s}
+.faq details[open]{border-color:var(--main);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:600;padding:.9rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--main-dark);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{color:var(--ink-2);font-size:.92rem;margin:0 0 1rem}
+/* authors */
+.authors{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.author{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;text-align:center;transition:.25s}
+.author:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.author img{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:3px solid var(--accent-soft)}
+.author h3{font-size:1rem;margin:0 0 .2rem}
+.author p{font-size:.82rem;color:var(--ink-2);margin:0 0 .9rem}
+.author button{width:100%;background:var(--accent-soft);border:1px solid transparent;color:var(--accent);border-radius:10px;padding:.45rem;font-size:.85rem;cursor:pointer;transition:.2s}
+.author button:hover{background:var(--accent);color:#fff}
+/* join */
+.join{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2.4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;box-shadow:var(--shadow)}
+.join h2{margin:0 0 .6rem}
+.join p{color:var(--ink-2)}
+.join-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+/* footer */
+.footer{background:#1d2433;color:#c3cbdd;padding:3rem 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.footer h4{color:#fff;font-size:.95rem;margin:0 0 .9rem}
+.footer p{font-size:.86rem;margin:0 0 .8rem;line-height:1.8}
+.footer li{font-size:.86rem;margin-bottom:.5rem}
+.footer a:hover{color:var(--main)}
+.footer-bottom{border-top:1px solid #2c3445;margin-top:2rem;padding-top:1.2rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#8b95ab}
+/* toast & modal */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#1d2433;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(29,36,51,.55);display:none;align-items:center;justify-content:center;z-index:110;padding:1rem}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:1.8rem;width:min(460px,94vw);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.modal-box h3{margin-top:0}
+.modal-box p{color:var(--ink-2);font-size:.92rem}
+.modal-box input{width:100%;padding:.65rem .9rem;border:1px solid var(--line);border-radius:10px;margin:.6rem 0 1rem;font-size:.92rem}
+.modal-box input:focus{outline:2px solid var(--main);border-color:transparent}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+.back-top{position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;background:var(--main);color:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(255,107,61,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.back-top.show{opacity:1;pointer-events:auto}
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid,.split,.quote .wrap,.join{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .authors{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-figure{order:-1}
+  .quote-figure{max-width:420px}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.2rem;display:none;box-shadow:var(--shadow)}
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .9rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .authors{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding:2.5rem 0}
+  .hero-badge{left:0;bottom:-.8rem}
+  section{padding:2.5rem 0}
+  .join{padding:1.6rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot"></span>all鸣</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#home" class="active">首页</a>
+      <a href="#works">同人合集</a>
+      <a href="#world">设定解析</a>
+      <a href="#story">创作札记</a>
+      <a href="#authors">创作者</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入社区</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-tag">木叶同人 · 鸣人应援站</span>
+      <h1>all鸣：把每一个<em>鸣人</em>都写进<em>同人</em>的故事里</h1>
+      <p>all鸣是一个围绕漩涡鸣人展开的同人创作与交流品牌。我们整理优质鸣人同人合集，拆解角色设定与情感线，记录创作札记，并为热爱木叶CP文化的读者与写手提供一个可以安心停留的地方。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works">浏览鸣人同人合集</a>
+        <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本站链接</button>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="all鸣同人合集主题插画：夜色中的忍者村落与灯火" width="900" height="675" loading="eager">
+      <div class="hero-badge">
+        <strong>320+</strong>
+        收录鸣人同人作品与解析
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>320+</b><span>鸣人同人合集</span></div>
+    <div class="stat"><b>86</b><span>合作同人创作者</span></div>
+    <div class="stat"><b>12</b><span>当期主题活动</span></div>
+    <div class="stat"><b>4.9</b><span>读者平均满意度</span></div>
+  </div>
+</div>
+
+<section id="works">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Works Collection</div>
+      <h2>all鸣同人合集精选</h2>
+      <p>按题材与线索整理的鸣人同人合集，涵盖日常、成长、并肩、群像与情感向创作。每一篇都标注了设定背景与阅读建议，方便你快速找到合口味的故事。</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search">
+        <input type="search" id="searchInput" placeholder="搜索标题、标签或关键词，例如：日常、成长、群像" aria-label="搜索鸣人同人合集">
+      </div>
+      <button class="chip on" data-filter="全部">全部</button>
+      <button class="chip" data-filter="日常">日常</button>
+      <button class="chip" data-filter="成长">成长</button>
+      <button class="chip" data-filter="群像">群像</button>
+      <button class="chip" data-filter="情感">情感</button>
+    </div>
+    <p class="filter-msg" id="filterMsg">当前显示全部 6 篇鸣人同人合集。</p>
+
+    <div class="cards" id="workCards">
+      <article class="card" data-cat="日常" data-keywords="日常 拉面 木叶 街角 鸣人">
+        <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80" alt="鸣人同人合集《拉面店打烊之后》封面：热气腾腾的一碗拉面" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">日常 · 短篇</span>
+          <h3>拉面店打烊之后</h3>
+          <p>结束任务的鸣人回到熟悉的街角拉面店，一场关于“被等待”的日常对话在热气里慢慢展开，是all鸣日常向同人中最容易被反复翻阅的一篇。</p>
+          <div class="meta">
+            <span>阅读 1.2k</span>
+            <button class="like-btn" type="button" data-likes="128">❤ <b>128</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="成长" data-keywords="成长 修行 少年 修炼 鸣人">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="鸣人同人合集《第七班的夏天》封面：晨雾中的山道" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">成长 · 连载</span>
+          <h3>第七班的夏天</h3>
+          <p>从修行场到天台，鸣人与同伴们的少年时代被拆成一个个细碎的瞬间。这篇鸣人同人以成长为主轴，让你重新理解“变强”背后的代价。</p>
+          <div class="meta">
+            <span>阅读 2.4k</span>
+            <button class="like-btn" type="button" data-likes="214">❤ <b>214</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="情感" data-keywords="情感 月色 告白 约定 鸣人">
+        <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80" alt="鸣人同人合集《月色与火影斗笠》封面：月下的树影与灯火" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">情感 · 中篇</span>
+          <h3>月色与火影斗笠</h3>
+          <p>成为火影之后，鸣人仍未说完的一句约定。all鸣情感向同人，把“守护”写得克制又漫长，适合在夜里慢慢读。</p>
+          <div class="meta">
+            <span>阅读 3.1k</span>
+            <button class="like-btn" type="button" data-likes="386">❤ <b>386</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="群像" data-keywords="群像 木叶 伙伴 集结 鸣人">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="鸣人同人合集《木叶群像：十一个人的午后》封面：树下的伙伴群像剪影" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">群像 · 长篇</span>
+          <h3>木叶群像：十一个人的午后</h3>
+          <p>当鸣人站在队伍中央，故事就不再只属于他一个人。群像向鸣人同人，把每一次并肩都写成一场小小的庆典。</p>
+          <div class="meta">
+            <span>阅读 2.0k</span>
+            <button class="like-btn" type="button" data-likes="167">❤ <b>167</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="日常" data-keywords="日常 雨天 屋檐 默契 鸣人">
+        <img src="https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=800&q=80" alt="鸣人同人合集《雨天的屋檐下》封面：落雨的街道与暖灯" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">日常 · 短篇</span>
+          <h3>雨天的屋檐下</h3>
+          <p>一场突如其来的雨，把两个人留在同一处屋檐。all鸣日常向同人用极轻的笔触讲默契，读完心里会留下一点暖意。</p>
+          <div class="meta">
+            <span>阅读 980</span>
+            <button class="like-btn" type="button" data-likes="95">❤ <b>95</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="情感" data-keywords="情感 火影 责任 遗憾 告别 鸣人">
+        <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=80" alt="鸣人同人合集《未寄出的信》封面：桌面上摊开的信纸与墨水瓶" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">情感 · 短篇</span>
+          <h3>未寄出的信</h3>
+          <p>写了很多封却没有寄出的信，最后被放进火影办公室的抽屉。鸣人同人情感向作品，讨论的是责任与遗憾如何共存。</p>
+          <div class="meta">
+            <span>阅读 1.7k</span>
+            <button class="like-btn" type="button" data-likes="152">❤ <b>152</b></button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="empty" id="emptyState" hidden>没有找到匹配的鸣人同人合集，试试更换关键词或选择其他分类。</div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">World & Character</div>
+      <h2>all鸣的设定解析：为什么鸣人值得被反复书写</h2>
+      <p>一个角色的魅力，往往来自他身上那些互相拉扯的特质。all鸣同人之所以有源源不断的创作动力，正是因为鸣人本身就是一个足够复杂、也足够明亮的叙事中心。</p>
+    </div>
+    <div class="split">
+      <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=80" alt="all鸣设定解析配图：木叶村落的木质建筑与远山" width="900" height="720" loading="lazy">
+      <div>
+        <h3>孤独与温柔的双重底色</h3>
+        <p>鸣人从被排斥的孩子，走到被所有人认可的火影，这条线本身就是木叶CP文化最坚实的情感基础。all鸣同人之所以动人，是因为它始终围绕着“还有人愿意站在他身边”这个命题展开。</p>
+        <ul class="tick">
+          <li><strong>群像支撑：</strong>每一个与鸣人并肩的人，都让他的成长有了具体的重量。</li>
+          <li><strong>情绪张力：</strong>乐观外表下的孤独，是鸣人同人最常被挖掘的情感矿脉。</li>
+          <li><strong>文化共鸣：</strong>守护、约定与羁绊，让木叶CP文化天然贴近读者的现实情绪。</li>
+        </ul>
+        <p>因此，all鸣在整理同人合集时，除了看故事是否流畅，也会特意关注人物是否被写“厚”——一个好故事不会把鸣人简化成符号，而会让他保留犹豫、保留温度。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <div>
+      <h2 style="font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700">Editor's Note</h2>
+      <blockquote>“鸣人从来不是一个人的故事。all鸣想做的，是把那些愿意站在他身边的人，一个一个写回来。”</blockquote>
+      <cite>—— all鸣编辑部 · 2026 年 12 月</cite>
+    </div>
+    <div class="quote-figure">
+      <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=80" alt="all鸣编辑部札记配图：阳光穿过树叶落在小路上" width="800" height="640" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Creation Notes</div>
+      <h2>创作札记：一篇all鸣同人是怎样诞生的</h2>
+      <p>好读的鸣人同人，通常不是灵感一来就写完的。all鸣整理了几条被反复验证的创作经验，写给正在动笔、或还没敢动笔的你。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="鸣人同人创作札记配图：笔记本与钢笔的桌面" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">STEP 01</span>
+          <h3>先定情绪，再定情节</h3>
+          <p>先想清楚这篇鸣人同人要让读者在结尾感受到什么——是释然、是不舍，还是被守护的安心。情绪定下来，情节的走向就会自然浮现。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="鸣人同人创作札记配图：图书馆书架间的光" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">STEP 02</span>
+          <h3>把人物放回原点</h3>
+          <p>写all鸣同人时，先问自己：此刻的鸣人会怎么说话、怎么生气、怎么表达关心。保持角色的行为逻辑，比堆砌浪漫桥段更能打动读者。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1475070929565-c985b496cb9f?auto=format&fit=crop&w=800&q=80" alt="鸣人同人创作札记配图：黄昏时分的室外长椅" width="800" height="500" loading="lazy">
+        <div class="card-body">
+          <span class="tag">STEP 03</span>
+          <h3>留一处安静的结尾</h3>
+          <p>无需把话说完。一篇好的鸣人同人，结尾往往是一句日常对白、一个回头，让读者自己把余韵补完，也让告白与告别都显得更有分量。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="authors">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Creators</div>
+      <h2>all鸣创作者群落</h2>
+      <p>这些是长期在all鸣发布作品的同人创作者。点击卡片可以查看作者的创作方向与代表作品，也可以关注他们的更新节奏。</p>
+    </div>
+    <div class="authors">
+      <div class="author">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="all鸣创作者小林临的圆形头像" width="200" height="200" loading="lazy">
+        <h3>小林临</h3>
+        <p>日常向 · 短篇快笔</p>
+        <button type="button" data-author="小林临" data-desc="专注all鸣日常向短篇，擅长用极小的生活场景写出鸣人与同伴之间的默契，代表作《拉面店打烊之后》。">查看作者信息</button>
+      </div>
+      <div class="author">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="all鸣创作者苍月的圆形头像" width="200" height="200" loading="lazy">
+        <h3>苍月</h3>
+        <p>情感向 · 长线叙事</p>
+        <button type="button" data-author="苍月" data-desc="专注all鸣情感向创作，习惯用克制笔法处理守护与遗憾，代表作《月色与火影斗笠》《未寄出的信》。">查看作者信息</button>
+      </div>
+      <div class="author">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="all鸣创作者穗禾的圆形头像" width="200" height="200" loading="lazy">
+        <h3>穗禾</h3>
+        <p>群像向 · 木叶设定考据</p>
+        <button type="button" data-author="穗禾" data-desc="关注木叶群像与设定考据，擅长在鸣人同人中安放多角色视角，代表作《木叶群像：十一个人的午后》。">查看作者信息</button>
+      </div>
+      <div class="author">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="all鸣创作者砾川的圆形头像" width="200" height="200" loading="lazy">
+        <h3>砾川</h3>
+        <p>成长向 · 动作场面</p>
+        <button type="button" data-author="砾川" data-desc="偏好成长与修行题材，在all鸣同人中把修炼线与情感线交织推进，代表作《第七班的夏天》。">查看作者信息</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>关于all鸣，你可能想知道的</h2>
+      <p>我们整理了读者与创作者最常问到的问题，内容会随着社区发展持续更新。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>all鸣是什么？</summary>
+        <p>all鸣是一个以漩涡鸣人为核心的同人创作与交流品牌，内容包含鸣人同人合集、角色设定解析、创作札记与创作者社区活动。我们希望让喜欢木叶CP文化的读者，能在一个体系清楚的站点里找到想读的故事。</p>
+      </details>
+      <details>
+        <summary>如何在all鸣找到适合自己的鸣人同人？</summary>
+        <p>可以在「同人合集」里按分类筛选，也可以直接搜索标签，例如日常、成长、群像、情感。每篇作品都配有作者署名与阅读量，方便你判断风格是否符合偏好。</p>
+      </details>
+      <details>
+        <summary>all鸣会收录新作者的鸣人同人吗？</summary>
+        <p>会。all鸣始终向新作者开放，只要作品内容与鸣人同人主题相关、逻辑完整，都可以通过社区入口投稿。我们会在收到的七个工作日内给出收录建议。</p>
+      </details>
+      <details>
+        <summary>站内的点赞数字代表什么？</summary>
+        <p>点赞数字是读者在页面上的即时反馈，用于体现作品的受欢迎程度。它不等同于评奖或排名依据，更多是一种让作者感受到回应的方式。</p>
+      </details>
+      <details>
+        <summary>all鸣创作者之间的交流方式是什么？</summary>
+        <p>all鸣会定期组织线上主题共创与线下读稿会。创作者可以围绕木叶CP文化中的具体母题展开讨论，互相修改稿件，也会一起整理同人合集。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="join">
+      <div>
+        <div class="eyebrow">Join Us</div>
+        <h2>把你想写的鸣人同人，交给all鸣</h2>
+        <p>无论是一篇三千字的短篇，还是一段还没想好结局的开头，都欢迎投递。all鸣会为你安排编辑对接，一起完成从草稿到同人合集的最后一公里。</p>
+        <div class="join-actions">
+          <button class="btn btn-primary" id="submitBtn" type="button">投稿入口</button>
+          <button class="btn btn-ghost" id="reportBtn" type="button">问题反馈</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="all鸣社区共创场景：多人围坐讨论同人稿件" width="800" height="560" loading="lazy" style="border-radius:16px;box-shadow:var(--shadow)">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>all鸣</h4>
+        <p>all鸣是围绕鸣人同人与木叶CP文化建立的创作站点，提供鸣人同人合集、角色解析、创作札记与创作者社区服务。我们相信，好的同人作品能让角色在不同故事里继续生长。</p>
+      </div>
+      <div>
+        <h4>内容入口</h4>
+        <ul>
+          <li><a href="#works">鸣人同人合集</a></li>
+          <li><a href="#world">all鸣设定解析</a></li>
+          <li><a href="#story">创作札记</a></li>
+          <li><a href="#authors">创作者群落</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社区服务</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#join">问题反馈</a></li>
+          <li><a href="#home">回到首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注与更新</h4>
+        <ul>
+          <li>每周更新鸣人同人合集</li>
+          <li>每月发布木叶CP文化专题</li>
+          <li>每季度举办同人共创活动</li>
+          <li>持续收录新作者作品</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 all鸣 · 木叶同人创作与交流品牌</span>
+      <span>更新日期：2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">标题</h3>
+    <p id="modalText"></p>
+    <div id="modalInputWrap" hidden>
+      <input type="text" id="modalInput" placeholder="请输入内容">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">关闭</button>
+      <button class="btn btn-primary" id="modalConfirm" type="button">提交</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "all鸣",
+  "url": "https://example.com/all-ming/",
+  "description": "all鸣是专注鸣人同人创作的品牌站点，汇集同人合集、角色解析、主题活动与创作者社区。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "all鸣",
+    "description": "木叶CP文化同人创作与交流品牌"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/all-ming/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+      mainNav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var count = liked ? base + 1 : base;
+      btn.querySelector('b').textContent = count;
+      toast(liked ? '已为这篇鸣人同人点赞' : '已取消点赞');
+    });
+  });
+
+  /* 搜索 + 标签筛选 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workCards .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var filterMsg = document.getElementById('filterMsg');
+  var emptyState = document.getElementById('emptyState');
+  var currentCat = '全部';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var catOk = (currentCat === '全部') || (cat === currentCat);
+      var hay = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || hay.indexOf(kw) > -1;
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyState.hidden = shown !== 0;
+    filterMsg.textContent = '当前显示 ' + shown + ' 篇鸣人同人合集' + (kw ? '，关键词：“' + searchInput.value.trim() + '”' : '') + (currentCat === '全部' ? '。' : '，分类：' + currentCat + '。');
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      currentCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制，欢迎分享给同好'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 模态框：作者信息 / 投稿 / 反馈 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalInputWrap = document.getElementById('modalInputWrap');
+  var modalInput = document.getElementById('modalInput');
+  var modalConfirm = document.getElementById('modalConfirm');
+  var modalCancel = document.getElementById('modalCancel');
+  var confirmHandler = null;
+
+  function openModal(title, text, withInput, handler){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalInputWrap.hidden = !withInput;
+    if(withInput){ modalInput.value = ''; }
+    confirmHandler = handler || null;
+    modal.classList.add('show');
+    if(withInput){ setTimeout(function(){ modalInput.focus(); }, 60); }
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    confirmHandler = null;
+  }
+
+  modalCancel.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal){ closeModal(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeModal(); } });
+
+  modalConfirm.addEventListener('click', function(){
+    if(confirmHandler){ confirmHandler(); }
+    closeModal();
+  });
+
+  document.querySelectorAll('.author button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-author');
+      var desc = btn.getAttribute('data-desc');
+      openModal(name + ' · all鸣创作者', desc + ' 如希望与其合作共创鸣人同人，可在投稿入口注明作者名称。', false, function(){
+        toast('已记录你关注的创作者：' + name);
+      });
+    });
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    openModal('投稿入口', '欢迎将你的鸣人同人草稿提交给 all鸣 编辑部。请填写作品标题或一句话简介，我们会尽快与你联系。', true, function(){
+      var v = modalInput.value.trim();
+      if(!v){ toast('请填写作品标题或简介后再提交'); return; }
+      toast('投稿已提交，感谢你为 all鸣 带来新的故事');
+    });
+  });
+
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('问题反馈', '发现页面内容有误、图片加载异常或想补充建议？请把具体问题告诉我们。', true, function(){
+      var v = modalInput.value.trim();
+      if(!v){ toast('请填写反馈内容后再提交'); return; }
+      toast('反馈已收到，我们会尽快核查处理');
+    });
+  });
+
+  /* 回到顶部 + 导航高亮 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 500);
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
